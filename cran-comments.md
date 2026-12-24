@@ -1,20 +1,15 @@
-## mvardlurt 1.1.1
+## mvardlurt 1.1.2
 
-CRAN version: 1.1.0.
+CRAN version: 1.1.0. Version 1.1.1 (documentation only) was not submitted; its changes are in NEWS.md.
 
-### Changes
+This release makes mvardlurt() stop on a missing value inside the sample, which was removed silently. Results on complete data do not change.
 
-* Documentation only; computations and results are identical to 1.1.0.
-* Help page of mvardlurt() (Details) and README: the lag orders p and q used in the bootstrap are stated to be those of the test regression and to be held fixed in every bootstrap replication.
-* Help page of mvardlurt(): rejection frequencies of the bootstrap tests from a Monte Carlo experiment (n = 100, 200 replications) are reported for fixed and AIC-selected lag orders.
+## Test environments
 
-### Test environments
+* Linux, R 4.5.3, R CMD check --as-cran
 
-* Local: R 4.3.3 on Linux (x86_64), R CMD check --as-cran.
-* win-builder: R-devel (2026-10-30 r90805 ucrt), Status OK.
+## R CMD check results
 
-### R CMD check results
+0 errors | 0 warnings | 1 note
 
-R CMD check --as-cran on R 4.3.3 (Linux, LANG=C.UTF-8, _R_CHECK_SYSTEM_CLOCK_=0): 0 errors, 0 warnings, 1 NOTE. The NOTE is from the network check: the build environment could not reach doi.org or github.com (proxy refused the connection), so the URLs were reported as possibly invalid; the DOI was verified separately through the CrossRef API.
-
-win-builder, R-devel: Status OK for the same sources with Date 2026-11-01.
+The note is about the incoming checks, which need Internet access to CRAN; it was not available on the test machine.

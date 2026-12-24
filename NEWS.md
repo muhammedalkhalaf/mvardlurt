@@ -1,3 +1,8 @@
+# mvardlurt 1.1.2
+
+* A missing value inside the sample was removed, and the periods before and after it were used as consecutive ones. Such data now stop with an error that names the rows. Missing values at the start or end are removed with a message, with the same results as before.
+* Results on complete data are identical to version 1.1.1.
+
 # mvardlurt 1.1.1
 
 * Documentation only; computations and results are identical to 1.1.0.

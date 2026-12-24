@@ -16,7 +16,9 @@ mvardlurt(y, x, case = 3L, maxlag = 10L, ic = "aic",
           seed = NULL, boot = TRUE, reps = NULL)
 }
 \arguments{
-\item{y}{A numeric vector or time series. The series under test.}
+\item{y}{A numeric vector or time series. The series under test. A missing
+value of \code{y} or \code{x} inside the sample stops with an error; at its
+start or end such periods are removed with a message.}
 
 \item{x}{A numeric vector, time series or numeric matrix with one column per
   covariate (the I(1) forcing variables of the paper).}

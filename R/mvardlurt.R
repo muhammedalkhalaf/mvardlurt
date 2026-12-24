@@ -99,7 +99,9 @@
 #' n) so that the criteria are comparable; the selected model is then
 #' re-estimated on its own full sample.
 #'
-#' @param y A numeric vector or time series. The series under test.
+#' @param y A numeric vector or time series. The series under test. A missing
+#'   value of \code{y} or \code{x} inside the sample stops with an error; at its
+#'   start or end such periods are removed with a message.
 #' @param x A numeric vector, time series or numeric matrix with one column
 #'   per covariate (the I(1) forcing variables of the paper).
 #' @param case Integer. Deterministic specification:
@@ -204,8 +206,8 @@ mvardlurt <- function(y, x, case = 3L, maxlag = 10L, ic = "aic",
   }
   colnames(X) <- make.names(xn)
 
-  # Remove NAs (complete cases)
-  complete <- complete.cases(y, X)
+  # Lags are taken by position, so a missing value inside the sample is an error
+  complete <- .contiguous_rows(cbind(y, X))
   y <- y[complete]
   X <- X[complete, , drop = FALSE]
 

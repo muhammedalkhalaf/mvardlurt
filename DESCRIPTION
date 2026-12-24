@@ -1,8 +1,8 @@
 Package: mvardlurt
 Type: Package
 Title: Multivariate ARDL Unit Root Test
-Version: 1.1.1
-Date: 2026-11-07
+Version: 1.1.2
+Date: 2026-12-24
 Authors@R: c(
     person("Muhammad", "Alkhalaf", 
            email = "muhammedalkhalaf@gmail.com",
